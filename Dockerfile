@@ -1,8 +1,8 @@
 # Build stage
-FROM node:22.23.5-alpine AS builder
+FROM node:26.15.0-alpine AS builder
 
-# Enable corepack and install pnpm
-RUN corepack enable && corepack prepare pnpm@12 --activate
+# Install pnpm (Node 25+ no longer ships corepack)
+RUN npm install -g pnpm@12
 
 WORKDIR /app
 
@@ -16,7 +16,7 @@ COPY . .
 RUN pnpm run build
 
 # Production stage: static files served by nginx as a non-root user
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginxinc/nginx-unprivileged:1.30.6-alpine
 
 LABEL maintainer="FAIR Data Innovations Hub <contact@fairdataihub.org>" \
   description="This is a VitePress starter template for the FAIR Data Innovations Hub."
