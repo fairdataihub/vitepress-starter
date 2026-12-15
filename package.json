@@ -1,0 +1,28 @@
+{
+  "name": "vitepress-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs --port 3000",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "lint:js": "oxlint",
+    "lint:format": "oxfmt --check",
+    "lint": "pnpm lint:js && pnpm lint:format",
+    "lint:fix": "oxlint --fix && oxfmt",
+    "typecheck": "tsc --noEmit",
+    "reset": "rimraf node_modules docs/.vitepress/cache docs/.vitepress/dist && pnpm install",
+    "prune-branches": "git removed-branches --prune --force",
+    "git-removed-branches": "git removed-branches"
+  },
+  "devDependencies": {
+    "git-removed-branches": "2.3.1",
+    "mermaid": "12.4.1",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "rimraf": "6.1.4",
+    "typescript": "6.0.3",
+    "vitepress": "1.6.4",
+    "vue": "3.5.47"
+  }
+}

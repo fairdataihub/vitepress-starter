@@ -1,0 +1,16 @@
+# Never send secrets or host build artifacts into the Docker build context
+.env
+.env.*
+!.env.example
+
+node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist
+
+.git
+.github
+.vscode
+.idea
+.fleet
+.DS_Store
+*.log

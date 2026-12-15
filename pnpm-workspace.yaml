@@ -1,0 +1,7 @@
+# setting the minimum release age to 5 days (7200 minutes) to ensure that releases are stable before being used in the workspace
+minimumReleaseAge: 7200
+blockExoticSubdeps: true
+minimumReleaseAgeStrict: false
+
+allowBuilds:
+  esbuild: true
