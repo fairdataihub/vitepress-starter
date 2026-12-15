@@ -13,6 +13,9 @@ RUN pnpm install --frozen-lockfile
 
 # Copy source files and build
 COPY . .
+
+# Public address of the site, for the sitemap, canonical links and sharing tags
+ARG SITE_URL
 RUN pnpm run build
 
 # Production stage: static files served by nginx as a non-root user

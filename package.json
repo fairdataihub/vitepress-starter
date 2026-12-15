@@ -16,7 +16,9 @@
     "git-removed-branches": "git removed-branches"
   },
   "devDependencies": {
+    "@vscode/markdown-it-katex": "1.1.2",
     "git-removed-branches": "2.3.1",
+    "katex": "0.16.47",
     "mermaid": "12.4.1",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",

@@ -1,6 +1,7 @@
 ---
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+description: Replace this with a short description of your project
 
 hero:
   name: VitePress Starter
