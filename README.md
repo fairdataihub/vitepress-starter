@@ -42,7 +42,7 @@ You will need the following installed on your system:
 
 ## Development
 
-Pages are Markdown files in [docs](docs). Site settings, including the navigation and sidebar, are in [docs/.vitepress/config.ts](docs/.vitepress/config.ts), and theme changes go in [docs/.vitepress/theme](docs/.vitepress/theme).
+Pages are Markdown files in [docs/src](docs/src). Site settings, including the navigation and sidebar, are in [docs/.vitepress/config.ts](docs/.vitepress/config.ts), and theme changes go in [docs/.vitepress/theme](docs/.vitepress/theme).
 
 | Command          | What it does                                          |
 | ---------------- | ----------------------------------------------------- |
@@ -52,6 +52,37 @@ Pages are Markdown files in [docs](docs). Site settings, including the navigatio
 | `pnpm lint`      | Check code with oxlint and formatting with oxfmt      |
 | `pnpm lint:fix`  | Fix lint problems where possible and format all files |
 | `pnpm typecheck` | Type check the VitePress config and theme             |
+
+## Versions
+
+The site is versioned with [@viteplus/versions](https://viteplus.github.io/versions/). Every page has its version in its URL, such as `/v1.x/guide/getting-started`. Addresses without a version, such as `/guide/getting-started`, redirect to the latest version in the browser.
+
+- [docs/src](docs/src) holds the version you are working on. Its name is `versionsConfig.current` in [docs/.vitepress/config.ts](docs/.vitepress/config.ts).
+- Each folder in [docs/archive](docs/archive) is an older version, named after the folder.
+
+To start a new version, for example `v2.x`:
+
+1. Copy the current pages to the archive:
+
+   ```bash
+   cp -R docs/src docs/archive/v1.x
+   ```
+
+2. Set `current` to `"v2.x"` in the config.
+
+The version switcher appears in the navigation once there is more than one version. All versions share the same navigation and sidebar unless you [set them per version](https://viteplus.github.io/versions/v3.2.x/guide/config/sidebar.html).
+
+To keep `v1.x` as the default while you write `v2.x`, also set `latest: "v1.x"`.
+
+### If you don't need versions
+
+Either set `current` to `"latest"` in the config, so that addresses start with `/latest/` and never need to change, or remove the plugin to have no version in them at all:
+
+1. Move everything in `docs/src` up to `docs`, then delete `docs/src` and `docs/archive`.
+2. In [docs/.vitepress/config.ts](docs/.vitepress/config.ts), use `defineConfig` from `vitepress` instead of `defineVersionedConfig`, and delete `versionsConfig` and the `VersionSwitcher` nav item.
+3. In [docs/.vitepress/theme/index.ts](docs/.vitepress/theme/index.ts), delete the `VersionSwitcher` and `installVersionFallback` lines.
+4. In [docs/.vitepress/seo.ts](docs/.vitepress/seo.ts), delete the lines that work out `canonical`, and use `url` for the canonical link.
+5. Run `pnpm remove @viteplus/versions`.
 
 ## SEO
 

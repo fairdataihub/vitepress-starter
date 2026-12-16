@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@viteplus/versions':
+        specifier: 3.2.0
+        version: 3.2.0(vitepress@1.6.4(@algolia/client-search@5.66.0)(postcss@8.5.34)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.47(typescript@6.0.3))
       '@vscode/markdown-it-katex':
         specifier: 1.1.2
         version: 1.1.2
@@ -579,6 +582,18 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@remotex-labs/xansi@2.0.0':
+    resolution: {integrity: sha512-esa+7m7+kLRIuIjuhc2VYUWbxKBNZ+VyOF66LdjzuDKGgvkmeWLIN50D0rA6PWKmqoIHdXLa/up8nAYOaGdfDQ==}
+    engines: {node: '>=22'}
+
+  '@remotex-labs/xinject@1.0.0':
+    resolution: {integrity: sha512-GomxD8PobHh2ajXJNo2KhzTnv1gAyxA2bEyrCnBjjsTakyb9DSQfpbRpDEJrE+uLuyR88aZVlquaFSRCKcMujw==}
+    engines: {node: '>=22'}
+
+  '@remotex-labs/xobservable@1.1.0':
+    resolution: {integrity: sha512-3ZZfl0OBngngFQTKYbHJRGz2HvnE2a3CsSh/S0gFffl+R8bqGqQaQHXlzH0PSPMakMOo3xzY8/UFgXLL5UD5vg==}
+    engines: {node: '>=22'}
+
   '@rollup/rollup-android-arm-eabi@4.70.2':
     resolution: {integrity: sha512-t2ZuK7AkeKqvSJFy2O48RnHVSCap7dx8B6F4WX31qNixIzjA5W/6y8biD/TYzQIUS1RGXULS9aN/QTladNYvBg==}
     cpu: [arm]
@@ -881,6 +896,18 @@ packages:
     peerDependencies:
       vite: ^5.0.0 || ^6.0.0
       vue: ^3.2.25
+
+  '@viteplus/versions@3.2.0':
+    resolution: {integrity: sha512-FnDFwTN2DmcZj7rh7/rWPnFMYYkgBUr3XLlMvnaKjBZwy04tdI0JEw0y/B0FMrwC+yiFYEm0bRP6FMSaoejUhA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      vitepress: ^1.6.4 || ^2.0.0-0
+      vue: '>=3.3.0'
+    peerDependenciesMeta:
+      vitepress:
+        optional: true
+      vue:
+        optional: true
 
   '@vscode/markdown-it-katex@1.1.2':
     resolution: {integrity: sha512-+4IIv5PgrmhKvW/3LpkpkGg257OViEhXkOOgCyj5KMsjsOfnRXkni8XAuuF9Ui5p3B8WnUovlDXAQNb8RJ/RaQ==}
@@ -1953,6 +1980,14 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.97.0':
     optional: true
 
+  '@remotex-labs/xansi@2.0.0':
+    dependencies:
+      '@remotex-labs/xobservable': 1.1.0
+
+  '@remotex-labs/xinject@1.0.0': {}
+
+  '@remotex-labs/xobservable@1.1.0': {}
+
   '@rollup/rollup-android-arm-eabi@4.70.2':
     optional: true
 
@@ -2226,6 +2261,14 @@ snapshots:
   '@vitejs/plugin-vue@5.2.4(vite@5.4.21)(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       vite: 5.4.21
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@viteplus/versions@3.2.0(vitepress@1.6.4(@algolia/client-search@5.66.0)(postcss@8.5.34)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@remotex-labs/xansi': 2.0.0
+      '@remotex-labs/xinject': 1.0.0
+    optionalDependencies:
+      vitepress: 1.6.4(@algolia/client-search@5.66.0)(postcss@8.5.34)(search-insights@2.17.3)(typescript@6.0.3)
       vue: 3.5.47(typescript@6.0.3)
 
   '@vscode/markdown-it-katex@1.1.2':

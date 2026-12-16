@@ -16,6 +16,7 @@
     "git-removed-branches": "git removed-branches"
   },
   "devDependencies": {
+    "@viteplus/versions": "3.2.0",
     "@vscode/markdown-it-katex": "1.1.2",
     "git-removed-branches": "2.3.1",
     "katex": "0.16.47",

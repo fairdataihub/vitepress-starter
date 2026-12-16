@@ -24,12 +24,19 @@ export function seo(): Pick<UserConfig, "sitemap" | "transformHead" | "vite"> {
       if (page === "404.md") return;
 
       // Matches cleanUrls: guide/foo.md -> guide/foo, guide/index.md -> guide/
-      const url = absolute(
-        page.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, ""),
-      );
+      const pageUrl = (path: string) =>
+        absolute(path.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, ""));
+      const url = pageUrl(page);
+
+      // Point search engines to the latest version of the page, if it has one
+      const { routes, latestVersion } = siteData.themeConfig.versioning;
+      const latestPage = page.replace(/^[^/]+/, latestVersion);
+      const canonical = routes[latestVersion].includes(latestPage)
+        ? pageUrl(latestPage)
+        : url;
 
       const head: HeadConfig[] = [
-        ["link", { rel: "canonical", href: url }],
+        ["link", { rel: "canonical", href: canonical }],
         ["meta", { property: "og:type", content: "website" }],
         ["meta", { property: "og:site_name", content: siteData.title }],
         ["meta", { property: "og:title", content: title }],
