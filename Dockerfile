@@ -1,5 +1,5 @@
 # Build stage
-FROM node:26.15.0-alpine AS builder
+FROM node:26.15.1-alpine AS builder
 
 # Install pnpm (Node 25+ no longer ships corepack)
 RUN npm install -g pnpm@12
