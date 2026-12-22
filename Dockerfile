@@ -19,7 +19,7 @@ ARG SITE_URL
 RUN pnpm run build
 
 # Production stage: static files served by nginx as a non-root user
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine
 
 LABEL maintainer="FAIR Data Innovations Hub <contact@fairdataihub.org>" \
   description="This is a VitePress starter template for the FAIR Data Innovations Hub."
